@@ -1,0 +1,19 @@
+# SkillTrack | Group 18
+# Copy this file to application-dev.yml (same folder) and put YOUR local password in it.
+# application-dev.yml is in .gitignore: never commit it. Only this .example file is committed.
+#
+# To use the dev profile, start the app with:  SPRING_PROFILES_ACTIVE=dev
+# (IntelliJ: Run > Edit Configurations > Environment variables)
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/skilltrack_dev
+    username: postgres
+    password: <your-local-password>
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Flyway owns the schema. Hibernate only checks it.
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
